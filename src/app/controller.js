@@ -154,6 +154,7 @@ Object.assign(App, {
       situationContext:     '',
       observationContext:   '',
       deepDiveGoal:         '',
+      phase3Variant:        0,
       parentBridgeDone:     false,
       phase3Turns:          0,
       phase3DecisionAsked:  false,
@@ -308,6 +309,11 @@ Object.assign(App, {
         S.chatPhase = 3;
         S.phase3Turns = 0;
         S.deepDiveGoal = await decideDeepDiveGoal();
+        // フェーズ2終了時にバリアントをランダム選択（セッション中固定）
+        const variants = PROMPT_LENS_DEEP_VARIANTS[S.lens] || [];
+        S.phase3Variant = variants.length > 1
+          ? Math.floor(Math.random() * variants.length)
+          : 0;
       }
 
       // Phase 4: 子どもからの返事を受け取ったら「たからをしまう」ボタンを表示

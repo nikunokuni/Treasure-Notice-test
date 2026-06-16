@@ -16,15 +16,10 @@ const BADGE_DEFS = [
   ]},
 
   // ── カテゴリ別（進化型） ──
-  { id:'kotoba', levels:[
-    { count:1,  icon:'📖',   name:'ことばたんけんか',    cond:'ことばレンズで1かいたんけんした',  rarity:'normal', check: s=>s.records.filter(r=>r.lens==='ことば').length>=1  },
-    { count:10, icon:'📖', name:'ことば10かい！',      cond:'ことばレンズで10かいたんけんした', rarity:'rare',   check: s=>s.records.filter(r=>r.lens==='ことば').length>=10 },
-    { count:50, icon:'📚',  name:'ことばのたつじん！',   cond:'ことばレンズで50かいたんけんした', rarity:'epic',   check: s=>s.records.filter(r=>r.lens==='ことば').length>=50 },
-  ]},
-  { id:'kazu', levels:[
-    { count:1,  icon:'🔢',   name:'かずたんけんか',      cond:'かずレンズで1かいたんけんした',   rarity:'normal', check: s=>s.records.filter(r=>r.lens==='かず').length>=1  },
-    { count:10, icon:'🔢', name:'かず10かい！',        cond:'かずレンズで10かいたんけんした',  rarity:'rare',   check: s=>s.records.filter(r=>r.lens==='かず').length>=10 },
-    { count:50, icon:'🧮',  name:'かずのたつじん！',     cond:'かずレンズで50かいたんけんした',  rarity:'epic',   check: s=>s.records.filter(r=>r.lens==='かず').length>=50 },
+  { id:'hakaru', levels:[
+    { count:1,  icon:'📏',   name:'はかるたんけんか',    cond:'はかるレンズで1かいたんけんした',  rarity:'normal', check: s=>s.records.filter(r=>r.lens==='はかる'||r.lens==='かず').length>=1  },
+    { count:10, icon:'📏', name:'はかる10かい！',      cond:'はかるレンズで10かいたんけんした', rarity:'rare',   check: s=>s.records.filter(r=>r.lens==='はかる'||r.lens==='かず').length>=10 },
+    { count:50, icon:'📐',  name:'はかるのたつじん！',   cond:'はかるレンズで50かいたんけんした', rarity:'epic',   check: s=>s.records.filter(r=>r.lens==='はかる'||r.lens==='かず').length>=50 },
   ]},
   { id:'moshimo', levels:[
     { count:1,  icon:'🔬',   name:'もしもたんけんか',    cond:'もしもレンズで1かいたんけんした', rarity:'normal', check: s=>s.records.filter(r=>r.lens==='もしも').length>=1  },
@@ -37,9 +32,9 @@ const BADGE_DEFS = [
     { count:50, icon:'🌍',  name:'つながりのたつじん！', cond:'つながりレンズで50かいたんけんした',rarity:'epic',  check: s=>s.records.filter(r=>r.lens==='つながり').length>=50 },
   ]},
   { id:'jibun', levels:[
-    { count:1,  icon:'💛',   name:'じぶんたんけんか',    cond:'じぶんレンズで1かいたんけんした', rarity:'normal', check: s=>s.records.filter(r=>r.lens==='じぶん').length>=1  },
-    { count:10, icon:'💛', name:'じぶん10かい！',      cond:'じぶんレンズで10かいたんけんした',rarity:'rare',   check: s=>s.records.filter(r=>r.lens==='じぶん').length>=10 },
-    { count:50, icon:'🌟',  name:'じぶんのたつじん！',   cond:'じぶんレンズで50かいたんけんした',rarity:'epic',   check: s=>s.records.filter(r=>r.lens==='じぶん').length>=50 },
+    { count:1,  icon:'💛',   name:'じぶんたんけんか',    cond:'じぶんレンズで1かいたんけんした', rarity:'normal', check: s=>s.records.filter(r=>r.lens==='じぶん'||r.lens==='ことば').length>=1  },
+    { count:10, icon:'💛', name:'じぶん10かい！',      cond:'じぶんレンズで10かいたんけんした',rarity:'rare',   check: s=>s.records.filter(r=>r.lens==='じぶん'||r.lens==='ことば').length>=10 },
+    { count:50, icon:'🌟',  name:'じぶんのたつじん！',   cond:'じぶんレンズで50かいたんけんした',rarity:'epic',   check: s=>s.records.filter(r=>r.lens==='じぶん'||r.lens==='ことば').length>=50 },
   ]},
 
   // ── 通算日数（進化型） ──

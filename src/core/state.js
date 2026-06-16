@@ -24,6 +24,7 @@ const S = {
   situationContext: '',
   observationContext: '',
   deepDiveGoal: '',
+  phase3Variant: 0,
   parentBridgeDone: false,
   phase3Turns: 0,
   phase3DecisionAsked: false,

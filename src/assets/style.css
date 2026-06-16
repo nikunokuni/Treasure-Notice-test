@@ -623,11 +623,10 @@ body {
 }
 
 /* 各色（付箋らしい鮮やかさ） */
-.lens-ことば   { background: #FFCDD2; }
-.lens-かず     { background: #B2EBF2; }
+.lens-じぶん   { background: #FFF9C4; }
+.lens-はかる   { background: #B2EBF2; }
 .lens-もしも   { background: #C8E6C9; }
 .lens-つながり { background: #FFE0B2; }
-.lens-じぶん   { background: #FFF9C4; }
 
 /* おすすめバッジ */
 .lens-recommend-badge {

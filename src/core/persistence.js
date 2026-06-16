@@ -61,6 +61,17 @@ function persistLoad() {
     if (!raw) return;
 
     const saved = JSON.parse(raw);
+
+    // レンズ改名マイグレーション: かず → はかる
+    if (saved.records) {
+      let migrated = false;
+      saved.records = saved.records.map(r => {
+        if (r.lens === 'かず') { migrated = true; return { ...r, lens: 'はかる' }; }
+        return r;
+      });
+      if (migrated) localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+    }
+
     _applySaveData(saved);
 
     // ストリーク途切れチェック

@@ -16,11 +16,10 @@ function renderBox() {
 
   const maxCount = Math.max(1, ...Object.values(lensCount));
   const LENS_COLORS = {
-    ことば:   'var(--coral)',
-    かず:     'var(--teal)',
+    じぶん:   '#ffd166',
+    はかる:   'var(--teal)',
     もしも:   'var(--mint)',
     つながり: 'var(--amber)',
-    じぶん:   '#ffd166',
   };
 
   const lensTagIds   = LENSES.map(l => l.id);

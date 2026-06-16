@@ -9,8 +9,8 @@
 
 /** 年齢グループ→おすすめレンズID */
 const RECOMMENDED_LENSES = {
-  young:  ['ことば', 'じぶん'],
-  middle: ['ことば', 'かず'],
+  young:  ['じぶん', 'はかる'],
+  middle: ['じぶん', 'もしも'],
   older:  ['もしも', 'つながり'],
 };
 
