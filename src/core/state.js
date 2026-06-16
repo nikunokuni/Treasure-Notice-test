@@ -26,6 +26,7 @@ const S = {
   deepDiveGoal: '',
   parentBridgeDone: false,
   phase3Turns: 0,
+  phase3Variant: 0,
   phase3DecisionAsked: false,
   phase3OpinionDone: false,
   showDecisionButtons: false,
