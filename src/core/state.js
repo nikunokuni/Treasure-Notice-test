@@ -7,7 +7,7 @@
 const S = {
   onboarded: false,
   step: 0,
-  user: { name:'', ageGroup:'young', likes:'', strengths:'', parentName:'ママ' },
+  user: { name:'', ageGroup:'age45', likes:'', strengths:'', parentName:'ママ' },
   tab:  'home',
   flow: 'home',
   odai: null,

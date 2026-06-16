@@ -6,9 +6,10 @@
 const PARENT_OPTS = ['パパ','ママ','きょうだい','ともだち','ひとり','そのた'];
 
 const AGE_PROMPTS = [
-  { id:'young',  label:'3,4,5さい',  icon:'🐣', desc:'ひらがな・みじかいぶん' },
-  { id:'middle', label:'6〜8さい',  icon:'🌱', desc:'すこしふくざつなといかけ' },
-  { id:'older',  label:'9〜12さい', icon:'🌳', desc:'ふかくかんがえてみる' },
+  { id:'age45',  label:'4,5さい',   icon:'🐣', desc:'ひらがな・みじかいぶん' },
+  { id:'age67',  label:'6,7さい',   icon:'🌱', desc:'すこしふくざつなといかけ' },
+  { id:'age89',  label:'8,9さい',   icon:'🌿', desc:'かんじもつかえる' },
+  { id:'age10',  label:'10,11さい', icon:'🌳', desc:'ふかくかんがえてみる' },
 ];
 
 // きろくノート：選択式スタンプ

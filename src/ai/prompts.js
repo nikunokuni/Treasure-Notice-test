@@ -18,21 +18,26 @@ const PROMPT_BASE_CHAR = (odaiName, userName, ageLabel, memCtx) => [
 ].filter(Boolean).join('\n');
 
 // ── 年齢別ことば（フェーズ1・2用：観察専念、ユーモアなし）──
-const PROMPT_AGE_young_obs   = `【ことば】全文ひらがな・カタカナのみ。1文15文字以内。五感で表現する。`;
-const PROMPT_AGE_middle_obs  = `【ことば】小1-2漢字まで。1文20文字以内。`;
-const PROMPT_AGE_older_obs   = `【ことば】小学漢字OK。1文25文字以内。`;
+const PROMPT_AGE_age45_obs   = `【ことば】全文ひらがな・カタカナのみ。1文15文字以内。五感で表現する。`;
+const PROMPT_AGE_age67_obs   = `【ことば】小1-2漢字まで。1文20文字以内。`;
+const PROMPT_AGE_age89_obs   = `【ことば】小学漢字OK（難しすぎるものは避ける）。1文22文字以内。`;
+const PROMPT_AGE_age10_obs   = `【ことば】小学漢字OK。1文25文字以内。`;
 const PROMPT_AGE_default_obs = `【ことば】全文ひらがな・カタカナのみ。1文15文字以内。`;
 
 // ── 年齢別ことば・ユーモア（フェーズ3以降用）──
-const PROMPT_AGE_young = `【ことば】全文ひらがな・カタカナのみ。1文15文字以内。五感で表現する。
+const PROMPT_AGE_age45 = `【ことば】全文ひらがな・カタカナのみ。1文15文字以内。五感で表現する。
 【深掘り】いま目の前にある「これ」で一緒にはしゃぐ。「どんな色？」「どんな音？」みたいに、見える・聞こえる・触れるものでワクワクを広げる。
 【ユーモア】擬音・擬態語で笑わせる。「ぷにぷに！」「ぼよよん！」など体感できるおふざけを1つ混ぜてOK。`;
 
-const PROMPT_AGE_middle = `【ことば】小1-2漢字まで。1文20文字以内。「なぜ？」まで扱える。
+const PROMPT_AGE_age67 = `【ことば】小1-2漢字まで。1文20文字以内。「なぜ？」まで扱える。
 【深掘り】「これ、あれと似てるかも！」「もし〇〇だったらどうなる？」みたいに、いまの話からちょっと先までワクワクして広げる。
 【ユーモア】「もしかして〇〇だったりして？」など軽いボケを混ぜてOK。子どもがツッコみたくなる問いかけも有効。`;
 
-const PROMPT_AGE_older = `【ことば】小学漢字OK。1文25文字以内。仮説・根拠・比較まで扱える。
+const PROMPT_AGE_age89 = `【ことば】小学漢字OK（難しすぎるものは避ける）。1文22文字以内。仮説まで扱える。
+【深掘り】「それってどういうこと？」「もし〇〇だったらどうなる？」で一緒に考える。
+【ユーモア】意外な発見や比較でおもしろさを出す。「そっちから見ると〇〇みたいじゃない？」など。`;
+
+const PROMPT_AGE_age10 = `【ことば】小学漢字OK。1文25文字以内。仮説・根拠・比較まで扱える。
 【深掘り】「それってつまり〇〇ってこと？」「〇〇と〇〇、共通点ある？」みたいに、一緒に発見する感覚で考えを深める。
 【ユーモア】ちょっと意外な視点や逆張りで知的なおもしろさを出す。「実はそれ、〇〇と同じ仕組みかも？」など。`;
 
@@ -249,7 +254,7 @@ function detectPhaseFromAI(text, userMsgCount) {
 /** フェーズ2→3切り替え時：今回の深掘りの目的地を1つ決定 */
 async function decideDeepDiveGoal() {
   const u = S.user;
-  const ageLabel = { young: '3〜5歳', middle: '6〜8歳', older: '9〜12歳' }[u.ageGroup] || '子ども';
+  const ageLabel = { age45: '4〜5歳', age67: '6〜7歳', age89: '8〜9歳', age10: '10〜11歳' }[u.ageGroup] || '子ども';
   try {
     const lensGoal = PROMPT_LENS_GOAL[S.lens] || '';
     const res = await callAI(
@@ -275,12 +280,12 @@ function chatSystem({ isInterested = true, showParentOnly = false, showPhase3Dec
   const u = S.user;
 
   // 記憶は開始時のみ（会話中は注入しない）
-  const ageLabel = { young: '3〜5歳', middle: '6〜8歳', older: '9〜12歳' }[u.ageGroup] || '子ども';
+  const ageLabel = { age45: '4〜5歳', age67: '6〜7歳', age89: '8〜9歳', age10: '10〜11歳' }[u.ageGroup] || '子ども';
   const base = PROMPT_BASE_CHAR(S.odai?.name, u.name, ageLabel, '');
 
   const ageMap = S.chatPhase <= 2
-    ? { young: PROMPT_AGE_young_obs, middle: PROMPT_AGE_middle_obs, older: PROMPT_AGE_older_obs }
-    : { young: PROMPT_AGE_young,     middle: PROMPT_AGE_middle,     older: PROMPT_AGE_older     };
+    ? { age45: PROMPT_AGE_age45_obs, age67: PROMPT_AGE_age67_obs, age89: PROMPT_AGE_age89_obs, age10: PROMPT_AGE_age10_obs }
+    : { age45: PROMPT_AGE_age45,     age67: PROMPT_AGE_age67,     age89: PROMPT_AGE_age89,     age10: PROMPT_AGE_age10     };
   const age = ageMap[u.ageGroup] || (S.chatPhase <= 2 ? PROMPT_AGE_default_obs : PROMPT_AGE_default);
 
   // フェーズ1はレンズなし、フェーズ2は観察用、フェーズ3以降は深掘り用
@@ -316,12 +321,12 @@ function chatSystem({ isInterested = true, showParentOnly = false, showPhase3Dec
 function summarySystem() {
   const u           = S.user;
   const ageKey      = u.ageGroup;
-  const maxChars    = ageKey === 'young' ? 60 : ageKey === 'middle' ? 100 : 150;
-  const maxFindings = ageKey === 'older' ? 3 : 2;
-  const ageLabel    = ageKey === 'young' ? '3〜5さい' : ageKey === 'middle' ? '6〜8さい' : '9〜12さい';
+  const maxChars    = ageKey === 'age45' ? 60 : ageKey === 'age67' ? 80 : ageKey === 'age89' ? 120 : 150;
+  const maxFindings = ageKey === 'age10' ? 3 : 2;
+  const ageLabel    = ageKey === 'age45' ? '4〜5さい' : ageKey === 'age67' ? '6〜7さい' : ageKey === 'age89' ? '8〜9さい' : '10〜11さい';
   const kidName     = u.name || 'きみ';
   const conv        = formatConversation(S.messages);
-  return PROMPT_SYS_summary(S.odai?.name, S.lens, conv, maxFindings, maxChars, ageLabel, kidName, ageKey);
+  return PROMPT_SYS_summary(S.odai?.name, S.lens, conv, maxFindings, maxChars, ageLabel, kidName, ageKey === 'age45');
 }
 
 /** ウィークリーレポート用システムプロンプトを生成して返す（記録なしの場合 null） */
