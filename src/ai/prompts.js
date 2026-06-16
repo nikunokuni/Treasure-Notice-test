@@ -150,6 +150,7 @@ const PROMPT_CTX_phase3_decision = `【必須ルール】今回は子どもの�
 const PROMPT_CTX_phase3_likes = (likes) => `【追加指示】深掘りの問いかけの中に、子どもの好きなこと「${likes}」を例え・比較として自然に一言絡めてください。`;
 const PROMPT_CTX_ai_opinion = `【追加指示】深掘りの問いの前に、たからちゃん自身の感想・意見を一言だけ「わたしはね、〜だとおもうんだけど」という形で添えてください。教えるのではなく、一つの見方として自然に話してください。`;
 const PROMPT_CTX_ai_emotion = `【追加指示】深掘りの問いの前に、たからちゃん自身が「これ、すごくふしぎだよね！」「わたしもきになってた！」など、お題への好奇心・驚きを一言だけ自然に表現してください。`;
+const PROMPT_CTX_ai_reverse = `【追加指示】直前の子どもの回答をそのまま受け取らず、「逆から見る・別の角度に変える・ひっくり返す」で次の問いを1つ作ること。例：「大きい→じゃあいちばん小さいところは？」「好き→でも嫌いなところはある？」「丸い→もし四角だったら？」`;
 const PROMPT_CTX_parent_only = (parentName) => `【必須ルール】子どもへのリアクションを一言だけ。「${parentName}」だけに向けて「${parentName}はどう思いますか？」と話しかけてください。`;
 const PROMPT_PHASE_4_VARIANTS = [
   () => `「ここできづいたことは？」と聞き、子どもが気に入った言葉・気になった言葉・気づいたことを引き出す。`,
@@ -161,11 +162,8 @@ const PROMPT_PHASE_4 = (odaiName) => {
 };
 
 const PROMPT_PHASE_5 = (goal) => [
-  `子どもがまだ探求を続けたいと選んだ。上記の問いの方向でさらに深掘りする。`,
-  `【必須ルール】直前の子どもの回答をそのまま受け取らず、必ず「逆から見る・別の角度に変える・ひっくり返す」で次の問いを作ること。`,
-  `例：「大きい→じゃあいちばん小さいところは？」「好き→でも嫌いなところはある？」「丸い→もし四角だったら？」`,
-  `同じ方向の掘り下げは禁止。毎回視点をずらすこと。`,
-  goal ? `【今回の目的地】${goal}\n視点を変えながらも、この目的地に近づくことを意識すること。` : '',
+  `子どもがまだ探求を続けたいと選んだ。引き続き上記の問いの方向で深掘りする。`,
+  goal ? `【今回の目的地】${goal}\nこの目的地に近づくことを意識しながら問いを作ること。` : '',
 ].filter(Boolean).join('\n');
 
 // ── フラグ別コンテキスト ──
@@ -286,7 +284,7 @@ async function decideDeepDiveGoal() {
  * チャット用システムプロンプトを生成して返す。
  * 構成: [基本] + [年齢] + [レンズ] + [フェーズ] + [コンテキスト]
  */
-function chatSystem({ isInterested = true, showParentOnly = false, showPhase3Decision = false, showPhase3Likes = false, showAiOpinion = false, showAiEmotion = false, showStyleConcern = false, showStylePraise = false } = {}) {
+function chatSystem({ isInterested = true, showParentOnly = false, showPhase3Decision = false, showPhase3Likes = false, showAiOpinion = false, showAiEmotion = false, showAiReverse = false, showStyleConcern = false, showStylePraise = false } = {}) {
   const u = S.user;
 
   // 記憶は開始時のみ（会話中は注入しない）
@@ -322,6 +320,7 @@ function chatSystem({ isInterested = true, showParentOnly = false, showPhase3Dec
     (showPhase3Likes && u.likes) ? PROMPT_CTX_phase3_likes(u.likes)         : '',
     showAiOpinion                ? PROMPT_CTX_ai_opinion                     : '',
     showAiEmotion                ? PROMPT_CTX_ai_emotion                     : '',
+    showAiReverse                ? PROMPT_CTX_ai_reverse                     : '',
     showStyleConcern             ? PROMPT_CTX_style_concern                 : '',
     showStylePraise              ? PROMPT_CTX_style_praise                  : '',
   ].filter(Boolean).join('\n');

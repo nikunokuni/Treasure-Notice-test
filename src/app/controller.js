@@ -263,6 +263,7 @@ Object.assign(App, {
       let showPhase3Likes    = false;
       let showAiOpinion      = false;
       let showAiEmotion      = false;
+      let showAiReverse      = false;
       let showParentOnly     = false;
       if (S.chatPhase === 3) {
         S.phase3Turns = (S.phase3Turns || 0) + 1;
@@ -279,18 +280,19 @@ Object.assign(App, {
           const rand = Math.random();
           let cum = 0;
 
-          if      (canParent  && rand < (cum += 1/10))  { showParentOnly = true; S.parentBridgeDone = true; }
-          else if (canOpinion && rand < (cum += 1/10))  { showAiOpinion  = true; S.phase3OpinionDone = true; }
-          else if (S.user.likes && rand < (cum += 1/6)) { showPhase3Likes = true; }
-          else if (rand < (cum += 1/3))                 { showAiEmotion  = true; }
-          // else: 基本の深掘りのみ
+          if      (canParent  && rand < (cum += 1/10)) { showParentOnly = true; S.parentBridgeDone = true; }
+          else if (canOpinion && rand < (cum += 1/10)) { showAiOpinion  = true; S.phase3OpinionDone = true; }
+          else if (S.user.likes && rand < (cum += 1/6)){ showPhase3Likes = true; }
+          else if (rand < (cum += 1/10))               { showAiReverse  = true; }
+          else if (rand < (cum += 1/5))                { showAiEmotion  = true; }
+          // else: 基本の深掘りのみ（確率 1/3）
         }
       }
 
       // AI返答を取得
       let text = await callAI(
         App._buildApiMsgs(),
-        chatSystem({ isInterested, showParentOnly, showPhase3Decision, showPhase3Likes, showAiOpinion, showAiEmotion, showStyleConcern, showStylePraise })
+        chatSystem({ isInterested, showParentOnly, showPhase3Decision, showPhase3Likes, showAiOpinion, showAiEmotion, showAiReverse, showStyleConcern, showStylePraise })
       );
 
       // Phase 1 → 2: 🔷 シグナルを検出
