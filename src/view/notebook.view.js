@@ -33,7 +33,7 @@ function renderNotebookSection() {
   const newBtn = canAdd
     ? `<button class="nb-create-btn" onclick="App.startNewNotebook()">＋ あたらしいてちょうをつくる</button>`
     : `<p class="notebook-limit-msg">
-         📖 てちょうは今 ${used}／${limit} さつ<br>
+         📖 ${tx('てちょう','手帳')}は${tx('いま','今')} ${used}／${limit} さつ<br>
          バッヂを あと ${15 - (calcBadgePoints() % 15) || 15} こ あつめると もう1ページ ふえるよ！
        </p>`;
 

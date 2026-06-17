@@ -24,14 +24,14 @@ function renderFav() {
       ${renderNotebookSection()}
       ${_renderBadgeSection()}
 
-      <div class="fav-section-ttl">⭐ おきにいりのたから</div>
+      <div class="fav-section-ttl">⭐ ${tx('おきにいり','お気に入り')}のたから</div>
       ${allFavs.length === 0
-        ? renderEmptyMsg('⭐', 'おきにいりがまだないよ<br>🔖をおしてみよう！')
+        ? renderEmptyMsg('⭐', tx('おきにいり','お気に入り')+'がまだないよ<br>🔖をおしてみよう！')
         : favSlice.map(r => renderTakaraCard(r, true)).join('')}
       ${hasMoreFav ? renderLoadMoreBtn('App.loadMoreFav()') : ''}
 
       <div class="note-section-divider"><span>📓 きろくノート</span></div>
-      <div class="note-section-hint">サマリーのあとにかいたメモがあつまるよ</div>
+      <div class="note-section-hint">サマリーの${tx('あとに','後に')}${tx('かいた','書いた')}メモが${tx('あつまるよ','集まるよ')}</div>
       ${allNotes.length === 0
         ? renderEmptyMsg('📓', 'まだメモがないよ')
         : noteSlice.map(r => _renderNoteTabEntry(r)).join('')}
@@ -123,7 +123,7 @@ function _renderBadgeDetailModal() {
   const next     = _getNextLevel(def, S);
   const isEarned = def.levels[0].check(S);
   const nextHtml = next
-    ? `<div class="badge-next-level">つぎのステージ：${next.icon} <strong>${esc(next.name)}</strong>（${next.count}かい）</div>`
+    ? `<div class="badge-next-level">${tx('つぎ','次')}のステージ：${next.icon} <strong>${esc(tx(next.name, next.nameK || next.name))}</strong>（${next.count}${tx('かい','回')}）</div>`
     : isEarned
       ? `<div class="badge-next-level badge-next-max">🏆 さいこうレベルたっせい！</div>`
       : '';

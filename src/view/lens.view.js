@@ -32,16 +32,16 @@ function renderLens() {
         <span class="lens-icon">${l.icon}</span>
         <div class="lens-name">${esc(l.name)}</div>
       </div>
-      <div class="lens-desc">${esc(l.kidDesc)}</div>
+      <div class="lens-desc">${esc(tx(l.kidDesc, l.kidDescK || l.kidDesc))}</div>
     </div>`).join('');
 
   return `
     <div class="content">
-      <div class="lens-hint">どのレンズでみてみる？ひとつだけえらんでね 🔍</div>
+      <div class="lens-hint">どのレンズでみてみる？${tx('ひとつ','一つ')}だけえらんでね 🔍</div>
       <div class="lens-grid">${lensCards}</div>
       <button class="btn-dark" onclick="App.startChat()" ${!S.lens ? 'disabled' : ''}>
         ${startBtnText}
       </button>
-      <button class="btn-secondary" onclick="App.closeChatFlow()">← おだいにもどる</button>
+      <button class="btn-secondary" onclick="App.closeChatFlow()">← ${tx('おだい','お題')}にもどる</button>
     </div>`;
 }

@@ -918,7 +918,7 @@ body {
   display: flex; align-items: center; justify-content: center;
 }
 .cal-grid { display: grid; grid-template-columns: repeat(7,1fr); gap: 3px; margin-bottom: 16px; }
-.cal-dow      { text-align: center; font-size: var(--fs-xs); color: rgba(45,27,0,0.4); padding: 4px 0; }
+.cal-dow      { text-align: center; font-size: var(--fs-xs); color: rgba(45,27,0,0.4); padding: 2px 0; writing-mode: vertical-rl; min-height: 2em; display: flex; align-items: center; justify-content: center; }
 .cal-dow.sun  { color: var(--coral); }
 .cal-dow.sat  { color: var(--teal); }
 .cal-day {
@@ -1077,7 +1077,7 @@ body {
 .week-bar-wrap  { flex: 1; width: 100%; display: flex; align-items: flex-end; padding: 0 2px; }
 .week-bar-fill  { width: 100%; background: var(--amber-light); border-radius: 4px 4px 0 0; min-height: 0; transition: height .4s; }
 .week-bar-fill.week-bar-today { background: var(--amber); }
-.week-bar-label { font-size: 9px; color: rgba(45,27,0,0.4); margin-top: 4px; font-weight: 700; }
+.week-bar-label { font-size: 9px; color: rgba(45,27,0,0.4); margin-top: 4px; font-weight: 700; writing-mode: vertical-rl; }
 .week-bar-label-today { color: var(--amber); }
 
 

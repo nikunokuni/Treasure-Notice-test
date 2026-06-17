@@ -35,7 +35,7 @@ function renderBox() {
     <div class="content">
       ${S.records.length > 0 ? `
         <div class="box-total-stats">
-          <span class="stats-box-ttl">ぜんぶのぼうけん</span>
+          <span class="stats-box-ttl">${tx('ぜんぶ','全部')}のぼうけん</span>
           <div class="box-total-stat">
             <span class="box-total-icon">📦</span>
             <div class="box-total-row"><span class="box-total-num">${totalTakara}</span><span class="box-total-lbl">こ</span></div>
@@ -51,11 +51,11 @@ function renderBox() {
             <div class="box-total-row"><span class="box-total-num">${bestStreak}</span></div>
           </div>
         </div>
-        <div class="section-ttl">にちべつのたから（1しゅうかん）</div>
+        <div class="section-ttl">${tx('にちべつのたから（1しゅうかん）','日べつのたから（1週間）')}</div>
         <div class="week-bar-card">
           <div class="week-bar-grid">${_renderWeekBars()}</div>
         </div>
-        <div class="section-ttl section-ttl--top">レンズべつのはっけん</div>
+        <div class="section-ttl section-ttl--top">レンズべつの${tx('はっけん','発見')}</div>
         <div class="lens-compare-grid">
           ${LENSES.map(l => `
             <div class="lens-compare-row">
@@ -93,7 +93,7 @@ function _renderWeekBars() {
     d.setDate(today.getDate() - i);
     const key      = d.toDateString();
     const count    = dailyData[key] || 0;
-    const dayLabel = ['日', '月', '火', '水', '木', '金', '土'][d.getDay()];
+    const dayLabel = [tx('にち','日'), tx('げつ','月'), tx('か','火'), tx('すい','水'), tx('もく','木'), tx('きん','金'), tx('ど','土')][d.getDay()];
     weekDays.push({ count, dayLabel, isToday: i === 0 });
   }
   const maxDaily = Math.max(1, ...weekDays.map(d => d.count));

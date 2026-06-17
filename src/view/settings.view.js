@@ -90,22 +90,22 @@ function _renderSettingsKid() {
     </div>
 
     <div class="settings-section">
-      <div class="settings-ttl">🎨 アプリのいろ</div>
+      <div class="settings-ttl">🎨 アプリの${tx('いろ','色')}</div>
       ${colorWheel}
     </div>
 
     <div class="settings-section">
-      <div class="settings-ttl">📌 ふせんのいろ</div>
+      <div class="settings-ttl">📌 ふせんの${tx('いろ','色')}</div>
       <div class="sticky-color-grid">${stickyBtns}</div>
     </div>
 
     <div class="settings-section">
       <div class="settings-field">
-        <div class="settings-field-label">もじサイズ</div>
+        <div class="settings-field-label">${tx('もじ','文字')}サイズ</div>
         <div class="font-size-chips">
-          <div class="font-size-chip ${fs === 'small'  ? 'sel' : ''}" onclick="App.setFontSize('small')">ちいさい</div>
+          <div class="font-size-chip ${fs === 'small'  ? 'sel' : ''}" onclick="App.setFontSize('small')">${tx('ちいさい','小さい')}</div>
           <div class="font-size-chip ${fs === 'medium' ? 'sel' : ''}" onclick="App.setFontSize('medium')">ふつう</div>
-          <div class="font-size-chip ${fs === 'large'  ? 'sel' : ''}" onclick="App.setFontSize('large')">おおきい</div>
+          <div class="font-size-chip ${fs === 'large'  ? 'sel' : ''}" onclick="App.setFontSize('large')">${tx('おおきい','大きい')}</div>
         </div>
       </div>
     </div>

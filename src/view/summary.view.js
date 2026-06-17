@@ -83,7 +83,7 @@ function _renderFindingsCard() {
   return `
     <div class="findings-card" id="findings-card">
       <button class="bookmark-btn ${S.bookmarked ? 'active' : ''}" onclick="App.toggleBookmark()">🔖</button>
-      <div class="findings-label">✨ きょうみつけたたから</div>
+      <div class="findings-label">✨ ${tx('きょう','今日')}みつけたたから</div>
       <div id="findings-body">${summaryFindingsHTML()}</div>
     </div>`;
 }
@@ -106,7 +106,7 @@ function _renderAiOpinionCard() {
 function _renderTomorrowCard() {
   return `
     <div class="tomorrow-card">
-      <div class="tomorrow-label">🌱 あしたやってみよう！</div>
+      <div class="tomorrow-label">🌱 ${tx('あした','明日')}やってみよう！</div>
       <div id="tomorrow-body">${summaryTomorrowHTML()}</div>
     </div>`;
 }
@@ -116,7 +116,7 @@ function _renderNoteCard() {
   return `
     <div class="note-card">
       <div class="note-label">📓 きろくノート</div>
-      <div class="note-hint">きょうのきもちを えらんでみよう</div>
+      <div class="note-hint">${tx('きょう','今日')}のきもちをえらんでみよう</div>
       <div class="note-stamp-row">${noteStampsHTML()}</div>
       <div class="note-hint-guide">↓ ヒントをタップしてかきだそう</div>
       <div class="note-hint-row">${noteHintsHTML()}</div>
@@ -131,7 +131,7 @@ function _renderNoteCard() {
 function _renderSummaryActions() {
   const actions = [
     { cls: 'summary-action-again', icon: '🔄', label: 'べつのレンズで', fn: 'App.doAgain()'       },
-    { cls: 'summary-action-next',  icon: '✨', label: 'つぎのおだい',  fn: 'App.nextOdai()'      },
+    { cls: 'summary-action-next',  icon: '✨', label: tx('つぎ','次')+'のおだい',  fn: 'App.nextOdai()'      },
     { cls: 'summary-action-save',  icon: '📸', label: 'ほぞん',        fn: 'App.saveSummaryImage()' },
     { cls: 'summary-action-x',     icon: '𝕏',  label: 'とうこう',      fn: 'App.shareToX()'      },
   ];

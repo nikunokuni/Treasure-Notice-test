@@ -84,7 +84,7 @@ function _renderChatError() {
   return `
     <div class="chat-error-row">
       ⚠️ つながらなかったよ
-      <button class="retry-btn" onclick="App.retryLastSend()">もう一度</button>
+      <button class="retry-btn" onclick="App.retryLastSend()">${tx('もういちど','もう一度')}</button>
     </div>`;
 }
 

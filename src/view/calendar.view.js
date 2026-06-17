@@ -27,8 +27,8 @@ function renderCal() {
 
   const firstDay    = new Date(year, month, 1).getDay();
   const daysInMonth = new Date(year, month + 1, 0).getDate();
-  const monthName   = `${year}ねん${month + 1}がつ`;
-  const dows        = ['日', '月', '火', '水', '木', '金', '土'];
+  const monthName   = `${year}${tx('ねん','年')}${month + 1}${tx('がつ','月')}`;
+  const dows        = [tx('にち','日'), tx('げつ','月'), tx('か','火'), tx('すい','水'), tx('もく','木'), tx('きん','金'), tx('ど','土')];
   // その月の集計
   const monthTakara = S.records.filter(r => {
     const d = new Date(r.date);
@@ -57,7 +57,7 @@ function renderCal() {
   return `
     <div class="content">
       <div class="cal-month-stats">
-        <span class="stats-box-ttl">こんげつのぼうけん</span>
+        <span class="stats-box-ttl">${tx('こんげつ','今月')}のぼうけん</span>
         <div class="cal-month-stat">
           <span class="cal-month-stat-icon">📦</span>
           <div class="cal-month-stat-row"><span class="cal-month-stat-num">${monthTakara}</span><span class="cal-month-stat-lbl">こ</span></div>
@@ -65,7 +65,7 @@ function renderCal() {
         <div class="cal-month-stat-div"></div>
         <div class="cal-month-stat">
           <span class="cal-month-stat-icon">📅</span>
-          <div class="cal-month-stat-row"><span class="cal-month-stat-num">${monthDays}</span><span class="cal-month-stat-lbl">にち</span></div>
+          <div class="cal-month-stat-row"><span class="cal-month-stat-num">${monthDays}</span><span class="cal-month-stat-lbl">${tx('にち','日')}</span></div>
         </div>
       </div>
       <div class="cal-header">
@@ -92,7 +92,7 @@ function renderDayModal() {
     <div class="modal-overlay" onclick="App.closeDayModal()">
       <div class="modal-box" onclick="event.stopPropagation()">
         <button class="modal-close" onclick="App.closeDayModal()">✕</button>
-        <div class="modal-ttl">${m.month + 1}がつ${m.day}にちのたから</div>
+        <div class="modal-ttl">${m.month + 1}${tx('がつ','月')}${m.day}${tx('にち','日')}のたから</div>
         ${records.map(r => renderTakaraCard(r, false)).join('')}
       </div>
     </div>`;

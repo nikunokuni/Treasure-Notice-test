@@ -31,7 +31,7 @@ function _renderStreakBrokenPop() {
         <div class="streak-broken-emoji">😢</div>
         <div>
           <div class="streak-broken-ttl">れんぞくがとぎれちゃったよ</div>
-          <div class="streak-broken-sub">でも${S.streakBrokenCount}にちも つづけたのはすごい！また今日からいこう🔥</div>
+          <div class="streak-broken-sub">でも${S.streakBrokenCount}にちも つづけたのはすごい！また${tx('きょう','今日')}からいこう🔥</div>
         </div>
         <button class="streak-broken-close" onclick="App.dismissStreakPop()">✕</button>
       </div>
@@ -70,14 +70,14 @@ function _renderHomeStats(age) {
       <span class="home-age-icon">${age.icon}</span>
       <div class="home-week-dots">${weekDots}</div>
       <div class="home-stat-chip hsc-week">
-        <span class="hsc-lbl">こんしゅうのたから</span>
+        <span class="hsc-lbl">${tx('こんしゅう','今週')}のたから</span>
         <span class="hsc-val">
           <span class="hsc-icon">📦</span>
           <span class="hsc-num">${weekTakara}</span><span class="hsc-unit">こ</span>
         </span>
       </div>
     </div>
-    <div class="home-sticker-progress">🎀 あと${stickerLeft}かいのやりとりでシールがもらえるよ</div>`;
+    <div class="home-sticker-progress">🎀 あと${stickerLeft}${tx('かい','回')}のやりとりでシールがもらえるよ</div>`;
 }
 
 /** メインアクションブロックを返す（内部ヘルパー） */
@@ -86,12 +86,12 @@ function _renderMainActions() {
   const stickyEmoji  = stickyColor.label.split(' ').pop();
   return `
     <div class="main-block">
-      <div class="main-block-label">🔍 きょうのたからをさがそう</div>
+      <div class="main-block-label">🔍 ${tx('きょう','今日')}のたからをさがそう</div>
       <div class="main-actions">
         <div class="main-action-card main-free">
-          <div class="main-action-label">✏️ いまきになること</div>
+          <div class="main-action-label">✏️ ${tx('いまきになること','今気になること')}</div>
           <div class="free-row">
-            <input class="free-input" id="free-in" placeholder="いまみえるものは…">
+            <input class="free-input" id="free-in" placeholder="${tx('いまみえるものは…','今見えるものは…')}">
             <button class="free-go" id="free-go-btn">➤</button>
           </div>
         </div>
@@ -146,9 +146,9 @@ function _renderPrevTakara() {
     </div>`;
 
   return `
-    <div class="section-ttl section-ttl--top">まえのたから</div>
+    <div class="section-ttl section-ttl--top">${tx('まえ','前')}のたから</div>
     <div class="prev-takara-mini-row">
       ${latestRec  ? renderMiniCard(latestRec,  'さいきん')  : ''}
-      ${weekRandRec ? renderMiniCard(weekRandRec, 'せんしゅう') : ''}
+      ${weekRandRec ? renderMiniCard(weekRandRec, tx('せんしゅう','先週')) : ''}
     </div>`;
 }

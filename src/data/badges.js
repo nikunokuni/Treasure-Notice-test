@@ -87,7 +87,7 @@ const BADGE_DEFS = [
 
   // ── 1回完了系（シンプル・levelsが1つ） ──
   { id:'homescreen', levels:[
-    { count:1, icon:'📱',  name:'ホームについか',       cond:'ホーム画面についかした',       rarity:'normal', check: s=>!!(s.addedToHomeScreen) },
+    { count:1, icon:'📱',  name:'ホームについか',       cond:'ホームがめんについかした',       condK:'ホーム画面についかした',       rarity:'normal', check: s=>!!(s.addedToHomeScreen) },
   ]},
   { id:'changedcolor', levels:[
     { count:1, icon:'🎨',  name:'いろをかえた',         cond:'アプリのいろをかえた',         rarity:'normal', check: s=>!!(s.changedColor) },
@@ -108,9 +108,9 @@ const BADGE_DEFS = [
 
   // ── パーフェクト月間（進化型） ──
   { id:'perfectmonth', levels:[
-    { count:1, icon:'📆',   name:'パーフェクト月間！',     cond:'1かげつ、まいにちたからさがしをした',     rarity:'normal', check: s=>_countPerfectMonths(s)>=1 },
-    { count:2, icon:'📆', name:'パーフェクト月間2かい！', cond:'パーフェクト月間を2かいたっせいした',     rarity:'rare',   check: s=>_countPerfectMonths(s)>=2 },
-    { count:4, icon:'🏅',   name:'パーフェクト月間4かい！', cond:'パーフェクト月間を4かいたっせいした',     rarity:'epic',   check: s=>_countPerfectMonths(s)>=4 },
+    { count:1, icon:'📆',   name:'パーフェクトかげつ！',     nameK:'パーフェクト月間！',     cond:'1かげつ、まいにちたからさがしをした',     condK:'1ヶ月、毎日たからさがしをした',     rarity:'normal', check: s=>_countPerfectMonths(s)>=1 },
+    { count:2, icon:'📆', name:'パーフェクトかげつ2かい！', nameK:'パーフェクト月間2かい！', cond:'パーフェクトかげつを2かいたっせいした',   condK:'パーフェクト月間を2かいたっせいした', rarity:'rare',   check: s=>_countPerfectMonths(s)>=2 },
+    { count:4, icon:'🏅',   name:'パーフェクトかげつ4かい！', nameK:'パーフェクト月間4かい！', cond:'パーフェクトかげつを4かいたっせいした',   condK:'パーフェクト月間を4かいたっせいした', rarity:'epic',   check: s=>_countPerfectMonths(s)>=4 },
   ]},
 
   // ── おかいもの（進化型） ──
@@ -163,8 +163,8 @@ const BADGES = BADGE_DEFS.map(def => {
     id:   def.id,
     // icon/name/cond は「現在の最高レベル」を動的に返すゲッター
     get icon() { return _getCurrentLevel(def, S).icon;  },
-    get name() { return _getCurrentLevel(def, S).name;  },
-    get cond() { return _getCurrentLevel(def, S).cond;  },
+    get name() { const lv = _getCurrentLevel(def, S); return _txBadgeText(tx(lv.name, lv.nameK || lv.name)); },
+    get cond() { const lv = _getCurrentLevel(def, S); return _txBadgeText(tx(lv.cond, lv.condK || lv.cond)); },
     get rarity() { return _getCurrentLevel(def, S).rarity; },
     // check は「1つ目のlevelを達成=バッジ所持」として扱う
     check: baseCheck,
@@ -172,6 +172,19 @@ const BADGES = BADGE_DEFS.map(def => {
     def,
   };
 });
+
+/** バッヂ名・条件テキストを年齢に応じてひらがな→漢字に置換する（age89/age10のみ） */
+function _txBadgeText(text) {
+  if (S?.user?.ageGroup !== 'age89' && S?.user?.ageGroup !== 'age10') return text;
+  return text
+    .replace(/(\d+)かい/g, '$1回')
+    .replace(/(\d+)にち/g, '$1日')
+    .replace(/(\d+)しゅうかん/g, '$1週間')
+    .replace(/(\d+)かげつ/g, '$1ヶ月')
+    .replace(/まいにち/g, '毎日')
+    .replace(/しゃしん/g, '写真')
+    .replace(/おきにいり/g, 'お気に入り');
+}
 
 /** バッジ定義から、現在のStateで達成している最高レベルを返す */
 function _getCurrentLevel(def, s) {
